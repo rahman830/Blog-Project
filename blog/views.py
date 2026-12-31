@@ -21,7 +21,7 @@ list = [
 
 
 def Home(request):
-    return render (request,"Home.html",{"list": list})
+    return render(request, "blog/Home.html", {"list": list})
 
 def About(request):
-    return render(request,"About.html",{})
+    return render(request,"blog/about.html",{})
