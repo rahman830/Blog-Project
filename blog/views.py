@@ -1,4 +1,6 @@
-from django.shortcuts import render,HttpResponse
+from django.shortcuts import render
+from django.views.generic.base import TemplateView
+from .models import Blog
 
 
 list = [
@@ -20,8 +22,16 @@ list = [
 ]
 
 
-def Home(request):
-    return render(request, "blog/Home.html", {"list": list})
+class HomeView(TemplateView):
+    template_name = 'blog/home.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data()
+        context['data'] = Blog.objects.all()
+        return context
+
+
+
 
 def About(request):
     return render(request,"blog/about.html",{})
